@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
     },
     sitemap:
       (process.env.NEXT_PUBLIC_SITE_URL ??
-        "https://sakethkanchi.github.io/SakethKanchi") + "/sitemap.xml",
+        "https://saketh.is-a.dev") + "/sitemap.xml",
   };
 }

@@ -5,10 +5,9 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Home + one dossier per project (/projects/[slug]).
-  // Custom domain decided at deploy time; fall back to Pages for now.
   const origin =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://sakethkanchi.github.io/SakethKanchi";
+    "https://saketh.is-a.dev";
 
   const lastModified = new Date();
 

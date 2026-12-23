@@ -12,7 +12,7 @@ Portfolio at `~/Code/portfolio`, **live on two hosts, both serving the same comm
 | Host | URL | basePath |
 |------|-----|----------|
 | Vercel (primary, on the resume) | <https://sakethkanchi.vercel.app/> | none |
-| GitHub Pages | <https://sakethkanchi.github.io/SakethKanchi/> | `/SakethKanchi` |
+| GitHub Pages | <https://saketh.is-a.dev/> | none |
 
 All four OpenSpec changes are complete:
 
@@ -35,16 +35,15 @@ to Vercel *and* to GitHub Pages, and a push to `main` updates both.
   resume and used in outreach, so treat it as primary. Git-integration build (no
   `.vercel/` dir committed, no `vercel.json`); it builds without
   `NEXT_PUBLIC_BASE_PATH`, so assets are served from `/_next/...`.
-- **GitHub Pages** — `https://sakethkanchi.github.io/SakethKanchi/`, built by
+- **GitHub Pages** — `https://saketh.is-a.dev/`, built by
   `.github/workflows/deploy-pages.yml` from the `out/` static export
-  (`output: "export"`). It is a **project page**, so the workflow sets
-  `NEXT_PUBLIC_BASE_PATH=/SakethKanchi` and assets are served from
-  `/SakethKanchi/_next/...`. `https://sakethkanchi.github.io/` with no path is a
-  404 by design.
+  (`output: "export"`). The custom domain is set in the repo's Pages settings
+  and serves from the root, so the workflow sets no base path. DNS is
+  `domains/saketh.json` in `is-a-dev/register`. Removing the custom domain
+  requires restoring `NEXT_PUBLIC_BASE_PATH=/SakethKanchi`.
 
 Both were confirmed serving the same build (identical asset hashes) on
-2026-08-16. **If you change routing/asset config, check both hosts** — a
-basePath mistake breaks exactly one of them.
+2026-08-16. **If you change routing/asset config, check both hosts.**
 
 **Gotcha that has already bitten once:** the local branch is `master` but Pages
 deploys from `main`. Committing to `master` alone changes nothing in production.
@@ -104,13 +103,15 @@ hardcoded floors as fallback. Never live-fetch at request time.
 
 ## Known open items
 
-- No custom domain. Vercel serves the default `*.vercel.app`; Pages serves the
-  default project-page path.
+- `saketh.is-a.dev` is not verified in GitHub account settings. Verification
+  needs a TXT record PR to `is-a-dev/register`.
 - LCP is ~3.6s because the full-screen type loader intentionally holds the hero
   for 3s. This is a deliberate design choice, not a regression; the v1 target of
   <1.2s does not apply while the loader ships.
 - `local branch master / deploy branch main` split is a foot-gun; consider
   renaming the local branch to `main` to remove it.
+- Home location is Plainsboro, NJ in `content/index.ts` and the
+  `app/layout.tsx` JSON-LD; job lines stay Jersey City.
 
 ---
 

@@ -38,7 +38,7 @@ const fraunces = Fraunces({
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://sakethkanchi.github.io/SakethKanchi";
+  "https://saketh.is-a.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
