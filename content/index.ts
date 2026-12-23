@@ -256,7 +256,7 @@ export const experience: JourneyStop[] = [
     index: "03",
     company: "Montalvo Technologies",
     role: "Software Engineer",
-    dates: "Jul 2023 – Jan 2024",
+    dates: "Jul 2023 – Mar 2024",
     location: "Hyderabad, TG",
     isJob: true,
     bullets: [
