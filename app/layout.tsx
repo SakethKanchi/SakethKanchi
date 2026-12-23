@@ -90,7 +90,7 @@ const personJsonLd = {
   jobTitle: profile.role,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Jersey City",
+    addressLocality: "Plainsboro",
     addressRegion: "NJ",
     addressCountry: "US",
   },

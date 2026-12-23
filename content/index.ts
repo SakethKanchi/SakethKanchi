@@ -140,7 +140,7 @@ export const profile: Profile = {
   github: "https://github.com/SakethKanchi",
   linkedin: "https://linkedin.com/in/saketh-kanchi/",
   email: "sakethkanchi3@gmail.com",
-  location: "Jersey City, NJ",
+  location: "Plainsboro, NJ",
 };
 
 // ---------------------------------------------------------------------------
@@ -346,7 +346,7 @@ export const about: About = {
   currently: [
     "Building a RAG retrieval quality lab",
     "Full Stack AI Engineer at Fund Flow OS",
-    "Based in Jersey City, NJ",
+    "Based in Plainsboro, NJ",
   ],
   // Groups mirror the FullStackAI resume variant skills section.
   skills: [
