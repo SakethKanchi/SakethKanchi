@@ -12,7 +12,7 @@ import { shareMeta } from "@/lib/og";
 
 const title = `${profile.name} — ${profile.role}`;
 const description =
-  "Saketh Kanchi is a Full-Stack AI Engineer who builds voice agents, RAG systems, and the production software around them in Python, TypeScript, and React.";
+  "Saketh Kanchi is a Full-Stack AI Engineer who builds products from the database to the interface, with AI where it helps, in Python, TypeScript, and React.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

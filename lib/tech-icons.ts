@@ -19,7 +19,7 @@ const logo = (name: string): Tech => ({ logo: name });
 /** Logos that need a separate file for dark and light backgrounds. */
 const themed = (name: string): Tech => ({ logo: name, themed: true });
 
-/** Files are in public/logos, from svgl.app. Concepts without a logo use a Lucide icon. */
+/** Files are in public/logos, from svgl.app (Snowflake: gilbarbara/logos). Concepts without a logo use a Lucide icon. */
 export const techIcons: Record<string, Tech> = {
   "Claude API": logo("claude"),
   "OpenAI API": themed("openai"),
@@ -54,6 +54,7 @@ export const techIcons: Record<string, Tech> = {
   MongoDB: themed("mongodb"),
   SQLite: logo("sqlite"),
   "SQLite FTS5": logo("sqlite"),
+  Snowflake: logo("snowflake"),
   AWS: themed("aws"),
   Git: logo("git"),
   "GitHub Actions (CI/CD)": themed("github"),
@@ -75,6 +76,7 @@ export const techIcons: Record<string, Tech> = {
   "Claude Code": logo("claude-code"),
   "GitHub Copilot": themed("copilot"),
   Cursor: themed("cursor"),
+  "Pi Agent": logo("pi"),
   "faster-whisper": { icon: AudioLines },
   PyPI: { icon: Package },
   "VS Code Extension API": logo("vscode"),

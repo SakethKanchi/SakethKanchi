@@ -9,8 +9,8 @@ The site is redesigned and its content is synced from the resume repo. Pushing `
 - `app/globals.css`: new theme tokens (dark green, light green accent, colors sampled from the hero photo). Replaces all earlier custom CSS.
 - `components/`: every section rebuilt on shadcn/ui. The splash screen, custom cursor, film grain, and magnetic buttons are gone. `motion` and `lenis` drive the reveals, the project photo zoom (`scene.tsx`), and smooth scrolling.
 - `components/ui/`: added card, badge, separator, item, table, alert. Button, card, badge, and item sizes are tuned there.
-- `content/index.ts`: experience, skills, projects, open source, education, and four certifications from the 2026-12-15 resume.
-- `public/resume.pdf`: current resume.
+- `content/index.ts`: skills, projects, open source, education, and four certifications from the 2026-12-15 resume. Experience lists only Fund Flow OS and SideQuest, both as internships, with short bullets. Saketh asked to leave Montalvo Technologies and TechBulls off for now. The About text covers him as a whole and leaves job metrics to the Experience section.
+- `public/resume.pdf`: the internship resume (`Saketh_Kanchi_Resume_Intern.pdf`), which matches the Experience section.
 - `public/logos/`, `lib/tech-icons.ts`: logos for every skill and stack item.
 - `assets/`: hero photo (2x upscale of the 1024x1536 original in `~/Downloads`), project photos (sources and the compositing script are in `~/Code/scratch/portfolio-scenes-2026-12-25`), official certification badges, social card fonts.
 - `lib/og.tsx`, `app/og/`: share cards as JPEG files, and the link preview tags for each page. `lib/json-ld.tsx`: structured data.
@@ -18,7 +18,7 @@ The site is redesigned and its content is synced from the resume repo. Pushing `
 
 ## Verified
 
-`pnpm qa` 49/49, plus clean `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm build`, all on 2026-12-25 in headless Chromium against the static export. Not verified: a physical phone and Safari.
+`pnpm qa` 49/49, plus clean `pnpm lint` and `pnpm build`, all after the copy edits on 2026-12-25 in headless Chromium against the static export. Not verified: a physical phone and Safari.
 
 ## Locked
 

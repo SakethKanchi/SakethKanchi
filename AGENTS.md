@@ -25,7 +25,7 @@ Next.js 16 App Router + React 19 + Tailwind v4 + shadcn/ui (`base-nova` style, o
 - Local branch is `master`, Pages deploys from `main`. Push `git push origin master:main` or nothing ships.
 - Both hosts serve from the root with no basePath (Vercel: `sakethkanchi.vercel.app`; Pages: `saketh.is-a.dev`). Any routing/asset change must be checked on both.
 - `pnpm start` does not work — `output: "export"` has no server runtime.
-- All copy is typed in `content/index.ts` and synced from `~/Code/resume` (`Saketh_Kanchi_Resume.tex`, `PROFILE.md`, `projects/*.md`). Use only claims confirmed there. `public/resume.pdf` is a copy of `pdfs/resumes/Saketh_Kanchi_Resume.pdf` there. It must not contain a phone number.
+- All copy is typed in `content/index.ts` and synced from `~/Code/resume` (`Saketh_Kanchi_Resume.tex`, `PROFILE.md`, `projects/*.md`). Use only claims confirmed there. `public/resume.pdf` is a copy of `pdfs/resumes/Saketh_Kanchi_Resume_Intern.pdf` there. It must not contain a phone number.
 - A new project needs a `selectedWork` entry, a `projectDetails` entry, and an image in `lib/project-art.ts`, all with the same slug. Do not import images in `content/index.ts`: `scripts/sync-oss.ts` loads it in plain Node.
 - SEO: each page sets its tags with `shareMeta` (`lib/og.tsx`) and its structured data from `lib/json-ld.tsx`. Share cards are `/og/<slug>.jpg`; keep the extension, because Pages serves extensionless files as `application/octet-stream`. Page URLs in tags and the sitemap end with `/`.
 - A new project image also needs a 1200x800 copy in `assets/projects/small/` for phones.

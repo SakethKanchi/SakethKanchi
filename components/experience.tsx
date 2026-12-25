@@ -20,7 +20,7 @@ export function Experience() {
     <Section id="experience" aria-label="Experience" className="bg-muted">
       <div className="grid items-start gap-10 lg:grid-cols-[4fr_8fr]">
         <div className="lg:sticky lg:top-28">
-          <h2 className="text-5xl md:text-7xl lg:text-6xl"><RevealText>Where I&rsquo;ve worked</RevealText></h2>
+          <h2 className="text-5xl md:text-7xl lg:text-6xl"><RevealText>Experience</RevealText></h2>
           <JobIndex jobs={jobs.map(({ id, company, role }) => ({ id, company, role }))} />
         </div>
         <ol className="grid gap-5 md:gap-7">
