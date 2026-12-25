@@ -111,6 +111,8 @@ export interface SurfaceRow {
 export interface ProjectDetail {
   slug: string;
   title: string;
+  /** Page title for search results and link previews. */
+  seoTitle: string;
   disciplineTag: string;
   /** Short line under the title, used for <meta description> too. */
   summary: string;
@@ -410,6 +412,7 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "drive-rag",
     title: "Drive RAG",
+    seoTitle: "Drive RAG: Q&A over Google Drive on Cloudflare Workers",
     disciplineTag: "Applied AI / Retrieval",
     summary:
       "A BYOK Retrieval-Augmented Generation app that answers natural-language questions over a Google Drive folder, running entirely on Cloudflare's edge.",
@@ -451,6 +454,7 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "parley",
     title: "Parley",
+    seoTitle: "Parley: Self-Hosted Discord Meeting Notes Bot",
     disciplineTag: "Self-Hosted Systems / Audio",
     summary:
       "An open-source, self-hosted Discord bot that records voice channels, transcribes locally, and generates structured AI meeting notes — no cloud audio upload.",
@@ -494,6 +498,7 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "tracker",
     title: "AI Usage Tracker",
+    seoTitle: "AI Usage Tracker: Terminal Dashboard for AI Quotas",
     disciplineTag: "Developer Tool / CLI",
     summary:
       "One terminal command for usage, quotas, and key health across Claude, Grok, Codex, Gemini, OpenAI, and Z.ai. Published on PyPI as ai-quota-tracker.",
@@ -539,6 +544,7 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "kitty-vscode-theme",
     title: "Kitty for VS Code",
+    seoTitle: "Kitty: A Color Theme for VS Code",
     disciplineTag: "Developer Tool / Theme",
     summary:
       "A production VS Code color theme published on the Marketplace with 15,000+ installs.",
@@ -574,6 +580,7 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "multiple-disease-prediction",
     title: "Multiple Disease Prediction",
+    seoTitle: "Multiple Disease Prediction: A Streamlit ML App",
     disciplineTag: "Machine Learning / Health",
     summary:
       "A Streamlit app predicting likelihood of diabetes, heart disease, and Parkinson's from user-entered health metrics, each backed by its own trained classifier.",

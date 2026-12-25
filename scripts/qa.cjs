@@ -201,12 +201,27 @@ async function main() {
       image: document.querySelector("meta[property='og:image']").content,
     }));
     check("canonical, og:url and og:image use the site domain", Object.values(meta).every((v) => v.startsWith(SITE)), JSON.stringify(meta));
+    const sitemap = await (await page.request.get(`${BASE}/sitemap.xml`)).text();
+    const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    const direct = await Promise.all(urls.map((u) => page.request.get(u.replace(SITE, BASE), { maxRedirects: 0 })));
+    check("every sitemap URL is a page, not a redirect", urls.length === 6 && direct.every((r) => r.status() === 200), urls.join(" "));
     const resume = await page.request.get(`${BASE}/resume.pdf`);
     check("resume.pdf is served", resume.ok() && (await resume.body()).subarray(0, 4).toString() === "%PDF");
     for (const slug of Object.keys(PROJECTS)) {
       await page.goto(`${BASE}/projects/${slug}/`, { waitUntil: "networkidle" });
       const ok = (await page.locator("h1").count()) === 1 && (await page.locator("section[aria-label]").count()) >= 4 && !(await page.evaluate(lowContrast)).length;
       check(`project page ${slug} is complete and readable`, ok);
+      const share = await page.evaluate(() => {
+        const get = (s) => document.querySelector(s).content;
+        return { url: get("meta[property='og:url']"), og: get("meta[property='og:title']"), tw: get("meta[name='twitter:title']"), image: get("meta[property='og:image']") };
+      });
+      const card = await page.request.get(share.image.replace(SITE, BASE));
+      check(
+        `project page ${slug} has its own link preview`,
+        share.url === `${SITE}/projects/${slug}/` && share.og === share.tw && !share.tw.startsWith("Saketh") &&
+          card.headers()["content-type"] === "image/jpeg" && (await card.body()).length < 300_000,
+        JSON.stringify(share),
+      );
     }
     await page.context().close();
   }

@@ -18,7 +18,7 @@ function Stage({ project }: { project: Project }) {
       tabIndex={-1}
       className="block rounded-2xl"
     >
-      <Scene src={art.src} alt={art.alt} />
+      <Scene {...art} />
     </Link>
   );
 }

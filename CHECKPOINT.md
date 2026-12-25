@@ -13,12 +13,12 @@ The site is redesigned and its content is synced from the resume repo. Pushing `
 - `public/resume.pdf`: current resume.
 - `public/logos/`, `lib/tech-icons.ts`: logos for every skill and stack item.
 - `assets/`: hero photo (2x upscale of the 1024x1536 original in `~/Downloads`), project photos (sources and the compositing script are in `~/Code/scratch/portfolio-scenes-2026-12-25`), official certification badges, social card fonts.
-- `lib/og.tsx`: shared social card. It prints the real site domain.
+- `lib/og.tsx`, `app/og/`: share cards as JPEG files, and the link preview tags for each page. `lib/json-ld.tsx`: structured data.
 - `scripts/qa.cjs`: replaces the three earlier QA scripts, which tested removed effects.
 
 ## Verified
 
-`pnpm qa` 43/43, plus clean `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm build`, all on 2026-12-25 in headless Chromium against the static export. Not verified: a physical phone and Safari.
+`pnpm qa` 49/49, plus clean `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm build`, all on 2026-12-25 in headless Chromium against the static export. Not verified: a physical phone and Safari.
 
 ## Locked
 

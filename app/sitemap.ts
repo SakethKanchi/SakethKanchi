@@ -1,23 +1,10 @@
 import type { MetadataRoute } from "next";
 import { projectDetails } from "@/content";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+// Trailing slashes match the exported pages; without them every URL is a redirect.
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Home + one dossier per project (/projects/[slug]).
-  const origin =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://saketh.is-a.dev";
-
-  const lastModified = new Date();
-
-  return [
-    { url: origin, lastModified, changeFrequency: "monthly", priority: 1 },
-    ...projectDetails.map((p) => ({
-      url: `${origin}/projects/${p.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-  ];
+  return ["/", ...projectDetails.map((p) => `/projects/${p.slug}/`)].map((path) => ({ url: SITE_URL + path }));
 }

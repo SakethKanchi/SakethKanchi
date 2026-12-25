@@ -13,6 +13,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { getProjectDetail, projectDetails } from "@/content";
+import { JsonLd, projectJsonLd } from "@/lib/json-ld";
+import { shareMeta } from "@/lib/og";
 import { projectArt } from "@/lib/project-art";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,9 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = getProjectDetail(slug);
   if (!d) return {};
   return {
-    title: d.title,
+    title: d.seoTitle,
     description: d.summary,
-    alternates: { canonical: `/projects/${d.slug}` },
+    ...shareMeta({ title: d.seoTitle, description: d.summary, path: `/projects/${d.slug}/`, card: d.slug }),
   };
 }
 
@@ -49,6 +51,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-gutter pt-6 pb-20 md:pt-10">
+      <JsonLd data={projectJsonLd(d, art.src.src)} />
       <ButtonLink href="/#work" variant="ghost" className="-ml-3.5">
         <ArrowLeft aria-hidden data-icon="inline-start" />
         All projects
@@ -69,7 +72,7 @@ export default async function ProjectPage({ params }: Props) {
       </header>
 
       <div className="mb-12 md:mb-16">
-        <Scene src={art.src} alt={art.alt} eager />
+        <Scene {...art} eager />
       </div>
 
       <Block title="What it is">

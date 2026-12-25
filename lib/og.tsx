@@ -1,9 +1,26 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import type { Metadata } from "next";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { SITE_URL } from "@/lib/site";
 
-export const ogSize = { width: 1200, height: 630 };
+const ogSize = { width: 1200, height: 630 };
+
+/** Open Graph and Twitter tags for one page. Next replaces these objects whole, so each page needs the full set. */
+export function shareMeta({ title, description, path, card }: {
+  title: string;
+  description: string;
+  path: string;
+  card: string;
+}): Pick<Metadata, "alternates" | "openGraph" | "twitter"> {
+  const images = [{ url: `/og/${card}.jpg`, ...ogSize, type: "image/jpeg", alt: title }];
+  return {
+    alternates: { canonical: path },
+    openGraph: { type: "website", url: path, siteName: "Saketh Kanchi", locale: "en_US", title, description, images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
 
 const asset = (name: string) => readFile(join(process.cwd(), "assets/og", name));
 
@@ -15,7 +32,7 @@ export async function ogCard(title: string, subtitle: string) {
     asset("saketh.jpg"),
   ]);
 
-  return new ImageResponse(
+  const png = new ImageResponse(
     (
       <div
         style={{
@@ -80,4 +97,7 @@ export async function ogCard(title: string, subtitle: string) {
       ],
     },
   );
+  // Some previews skip large images. The PNG is about 800 KB, the JPEG under 100 KB.
+  const jpeg = await sharp(await png.arrayBuffer()).jpeg({ quality: 84 }).toBuffer();
+  return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": "image/jpeg" } });
 }

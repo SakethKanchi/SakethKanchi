@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import photo from "@/assets/saketh.webp";
+import photoSmall from "@/assets/saketh-small.webp";
 import { ButtonLink } from "@/components/button-link";
 import { Parallax } from "@/components/parallax";
 import { profile } from "@/content";
@@ -16,13 +17,16 @@ export function Hero() {
     >
       <div className="absolute inset-x-0 top-0 -z-10 h-[118vw] mask-b-from-50% md:inset-y-0 md:left-auto md:h-full md:w-[68%] md:mask-l-from-50% md:mask-b-from-65%">
         <Parallax from="-14%" to="14%">
-          <Image
-            src={photo}
-            alt="Saketh in headphones, reading in a laundromat under a sign that says Don't forget your socks"
-            loading="eager"
-            fetchPriority="high"
-            className="size-full scale-105 animate-tube object-cover object-[50%_18%] motion-reduce:animate-none"
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcSet={photoSmall.src} />
+            <Image
+              src={photo}
+              alt="Saketh in headphones, reading in a laundromat under a sign that says Don't forget your socks"
+              loading="eager"
+              fetchPriority="high"
+              className="size-full scale-105 animate-tube object-cover object-[50%_18%] motion-reduce:animate-none"
+            />
+          </picture>
         </Parallax>
       </div>
       <div className="px-gutter pt-[72vw] pb-12 md:pt-10 md:pb-14">
