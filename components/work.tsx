@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/button-link";
-import { Laptop } from "@/components/laptop";
 import { Reveal } from "@/components/reveal";
+import { Scene } from "@/components/scene";
 import { Section } from "@/components/section";
 import { TechBadge } from "@/components/tech-badge";
 import { selectedWork, type Project } from "@/content";
@@ -16,12 +16,9 @@ function Stage({ project }: { project: Project }) {
     <Link
       href={`/projects/${project.slug}`}
       tabIndex={-1}
-      style={{ backgroundColor: art.color }}
-      className="group/stage block overflow-hidden rounded-2xl px-[8.5%] pt-[6.5%] pb-[4.5%]"
+      className="block rounded-2xl"
     >
-      <div className="transition-transform duration-500 ease-out group-hover/stage:-translate-y-2 motion-reduce:transform-none">
-        <Laptop src={art.src} alt={art.alt} />
-      </div>
+      <Scene src={art.src} alt={art.alt} />
     </Link>
   );
 }

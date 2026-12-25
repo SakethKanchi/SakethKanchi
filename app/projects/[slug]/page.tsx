@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ButtonLink } from "@/components/button-link";
-import { Laptop } from "@/components/laptop";
+import { Scene } from "@/components/scene";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   Table,
@@ -68,14 +68,9 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </header>
 
-      {art && (
-        <div
-          style={{ backgroundColor: art.color }}
-          className="mb-12 overflow-hidden rounded-2xl px-[11%] pt-[6%] pb-[4%] md:mb-16"
-        >
-          <Laptop src={art.src} alt={art.alt} openOnLoad />
-        </div>
-      )}
+      <div className="mb-12 md:mb-16">
+        <Scene src={art.src} alt={art.alt} eager />
+      </div>
 
       <Block title="What it is">
         <p className="max-w-[65ch]">{d.whatItIs}</p>

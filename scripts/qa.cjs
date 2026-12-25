@@ -187,8 +187,8 @@ async function main() {
   {
     const page = await open({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
     check("reduced motion: the hero light does not flicker", (await page.locator("#top img").evaluate((el) => getComputedStyle(el).animationName)) === "none");
-    const lids = await page.locator("#work [data-lid]").evaluateAll((els) => els.map((el) => getComputedStyle(el).transform));
-    check("reduced motion: laptops are already open", lids.length === 5 && lids.every((v) => v === "none"), lids.join(" "));
+    const scenes = await page.locator("#work [data-scene]").evaluateAll((els) => els.map((el) => getComputedStyle(el).transform));
+    check("reduced motion: project photos do not zoom", scenes.length === 5 && scenes.every((v) => v === "none"), scenes.join(" "));
     await page.context().close();
   }
 

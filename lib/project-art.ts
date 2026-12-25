@@ -6,38 +6,31 @@ import parley from "@/assets/projects/parley.webp";
 import tracker from "@/assets/projects/tracker.webp";
 
 export interface ProjectArt {
-  /** 1600x1000, shown on a laptop screen. */
+  /** 2400x1600 generated photo with the project's real screen placed on the monitor. */
   src: StaticImageData;
   alt: string;
-  /** Backdrop behind the laptop. */
-  color: string;
 }
 
 // Kept out of content/index.ts because scripts/sync-oss.ts loads that file in plain Node.
 export const projectArt: Record<string, ProjectArt> = {
   parley: {
     src: parley,
-    alt: "Parley dashboard with meeting totals, activity, top speakers, and recent meetings",
-    color: "#6f6ae0",
+    alt: "Four headsets on a table, each in the color of one speaker on the monitor above them. The screen shows Parley's notes for a meeting: a timeline of its four speakers, a summary, topics, and action items",
   },
   tracker: {
     src: tracker,
-    alt: "Terminal running tracker list, with a quota bar for each AI account",
-    color: "#e2a23b",
+    alt: "Six shrinking stacks of coins on a laundromat counter. The monitor behind them shows tracker list in a terminal, with a quota bar for each AI account",
   },
   "kitty-vscode-theme": {
     src: kitty,
-    alt: "JavaScript project open in VS Code with the Kitty theme",
-    color: "#cf93e3",
+    alt: "A cat sitting beside a monitor in a violet-lit bedroom. The screen shows a JavaScript project in VS Code with the Kitty theme",
   },
   "drive-rag": {
     src: driveRag,
-    alt: "Diagram: Google Drive files are ingested into Vectorize, then a Cloudflare Worker answers questions from the matching chunks",
-    color: "#4a8be6",
+    alt: "A file archive at night with one lit folder pulled from its drawer. The monitor shows a diagram: Google Drive files are ingested into Vectorize, then a Cloudflare Worker answers questions from the matching chunks",
   },
   "multiple-disease-prediction": {
     src: disease,
-    alt: "Heart disease form in the Streamlit app, filled in, with a prediction below it",
-    color: "#f0846c",
+    alt: "A glucose meter, a stethoscope, and a reflex hammer on a clinic desk. The monitor shows the app's heart disease form, filled in, with a prediction below it",
   },
 };
