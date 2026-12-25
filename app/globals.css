@@ -1,535 +1,126 @@
 @import "tailwindcss";
 
-/* Light mode via html[data-theme="light"] — set by bootstrap script + toggle. */
-@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
-
-/* ─────────────────────────────────────────────────────────────────────────
-   Editorial ink system
-   Dark  — "Slate Night"   (soft blue-charcoal paper, cool ink ramp)
-   Light — "Warm White"    (soft warm-white paper, near-black ink; same structure)
-   Marigold ember accent, 8px radius, no shadows.
-   Theme via html[data-theme="light"|"dark"] (toggle + localStorage).
-   ───────────────────────────────────────────────────────────────────────── */
-
-@theme {
-  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-mono: var(--font-space-mono), ui-monospace, monospace;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-
-  /* Spacing scale (4px base) */
-  --spacing-s1: 4px;
-  --spacing-s2: 8px;
-  --spacing-s3: 12px;
-  --spacing-s4: 16px;
-  --spacing-s5: 24px;
-  --spacing-s6: 32px;
-  --spacing-s7: 48px;
-  --spacing-s8: 64px;
-
-  --radius-hairline: 2px;
-}
+/* Theme lives on data-theme, so one section can stay dark on a light page. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sofia-sans), system-ui, sans-serif;
+  --font-heading: var(--font-sofia-condensed), "Arial Narrow", sans-serif;
+
   --color-background: var(--background);
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 20px;
-  --radius-3xl: 24px;
-  --radius-4xl: 28px;
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  --animate-tube: tube 1.3s linear 0.25s both;
+  --animate-rise: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* ── Dark default: Slate Night ──────────────────────────────────────────── */
-:root {
-  /* Surfaces — soft blue-charcoal, not pure black */
-  --paper: #11141c;
-  --paper-raised: #1a1f2b;
-
-  /* Ink ramp — cool, brighter than the old bone ramp for contrast */
-  --ink: #eceef4;
-  --ink-dim: #b6bdcd;
-  --ink-muted: #8c95a9;
-  --ink-faint: #6b7388;
-  --ink-on-bone: #11141c;
-
-  /* Ember — marigold amber, warmer and higher-energy than copper */
-  --ember: #f2a93b;
-  --ember-bright: #ffc56e;
-  --ember-dim: #b97f2c;
-  --ember-faint: rgba(242, 169, 59, 0.16);
-  --ember-line: rgba(242, 169, 59, 0.38);
-  --ember-on: #211404;
-
-  /* Secondary cool accent — status / success */
-  --sage: #7cc79b;
-  --sage-faint: rgba(124, 199, 155, 0.16);
-
-  /* Hairline at 26% opacity of ink (design.md) */
-  --line: rgba(236, 238, 244, 0.14);
-  --line-strong: rgba(236, 238, 244, 0.26);
-
-  /* Layout */
-  --gutter: clamp(1.15rem, 4vw, 3rem);
-  --section-y: clamp(3rem, 7vw, 5rem);
-  --pad-y: 0.62rem;
-  --pad-x: 1.1rem;
-  --radius: 8px;
-
-  --grain-opacity: 0.04;
-
-  /* Map to shadcn semantic slots */
-  --background: #11141c;
-  --foreground: #b6bdcd;
-  --card: #1a1f2b;
-  --card-foreground: #eceef4;
-  --popover: #1a1f2b;
-  --popover-foreground: #eceef4;
-  --primary: #f2a93b;
-  --primary-foreground: #211404;
-  --secondary: #1a1f2b;
-  --secondary-foreground: #b6bdcd;
-  --muted: #1a1f2b;
-  --muted-foreground: #8c95a9;
-  --accent: #f2a93b;
-  --accent-foreground: #211404;
-  --destructive: #d96a5a;
-  --border: rgba(236, 238, 244, 0.14);
-  --input: rgba(236, 238, 244, 0.14);
-  --ring: #f2a93b;
-
-  --chart-1: #f2a93b;
-  --chart-2: #7cc79b;
-  --chart-3: #eceef4;
-  --chart-4: #8c95a9;
-  --chart-5: #6b7388;
-
-  --sidebar: #1a1f2b;
-  --sidebar-foreground: #eceef4;
-  --sidebar-primary: #f2a93b;
-  --sidebar-primary-foreground: #211404;
-  --sidebar-accent: #1a1f2b;
-  --sidebar-accent-foreground: #eceef4;
-  --sidebar-border: rgba(236, 238, 244, 0.14);
-  --sidebar-ring: #f2a93b;
+/* A fluorescent tube catching: two flashes, then steady. */
+@keyframes tube {
+  0% { filter: brightness(0.3); }
+  8% { filter: brightness(1.25); }
+  12% { filter: brightness(0.4); }
+  34% { filter: brightness(0.45); }
+  38% { filter: brightness(1.3); }
+  44% { filter: brightness(0.6); }
+  100% { filter: brightness(1); }
 }
 
-/* ── Light: Ink on Bone ───────────────────────────────────────────────────
-   Applied via html[data-theme="light"] (toggle + bootstrap script).
-   Fallback: system preference when data-theme is not set yet / no-JS. */
-html[data-theme="light"] {
-  /* Surfaces — soft warm white, gentler than the old beige bone */
-  --paper: #faf8f3;
-  --paper-raised: #f1ede4;
+@keyframes rise {
+  from { transform: translateY(115%) rotate(8deg); }
+}
 
-  /* Ink ramp — cool near-black */
-  --ink: #181b24;
-  --ink-dim: #2e3546;
-  --ink-muted: #59627a;
-  --ink-faint: #7a8298;
-  --ink-on-bone: #faf8f3;
+/* Night shift: sampled from the laundromat photo. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0d1f16;
+  --foreground: #e9f3df;
+  --card: #0d1f16;
+  --card-foreground: #e9f3df;
+  --popover: #143022;
+  --popover-foreground: #e9f3df;
+  --primary: #d8f5b8;
+  --primary-foreground: #0d1f16;
+  --secondary: #1b3a2a;
+  --secondary-foreground: #e9f3df;
+  --muted: #143022;
+  --muted-foreground: #b4c9b5;
+  --accent: #1f4632;
+  --accent-foreground: #e9f3df;
+  --destructive: #f0937f;
+  --border: #35573f;
+  --input: #35573f;
+  --ring: #d8f5b8;
+  --brand: #28604a;
+}
 
-  /* Ember — deep amber, ~5:1 on paper */
-  --ember: #9a5a0c;
-  --ember-bright: #7c450a;
-  --ember-dim: #b07a3f;
-  --ember-faint: rgba(154, 90, 12, 0.1);
-  --ember-line: rgba(154, 90, 12, 0.4);
-  --ember-on: #fffaf2;
-
-  --sage: #3f7a56;
-  --sage-faint: rgba(63, 122, 86, 0.12);
-
-  --line: rgba(24, 27, 36, 0.12);
-  --line-strong: rgba(24, 27, 36, 0.22);
-
-  --grain-opacity: 0.03;
-
-  --background: #faf8f3;
-  --foreground: #2e3546;
-  --card: #f1ede4;
-  --card-foreground: #181b24;
-  --popover: #faf8f3;
-  --popover-foreground: #181b24;
-  --primary: #9a5a0c;
-  --primary-foreground: #fffaf2;
-  --secondary: #f1ede4;
-  --secondary-foreground: #2e3546;
-  --muted: #f1ede4;
-  --muted-foreground: #59627a;
-  --accent: #9a5a0c;
-  --accent-foreground: #fffaf2;
-  --destructive: #b3402f;
-  --border: rgba(24, 27, 36, 0.12);
-  --input: rgba(24, 27, 36, 0.12);
-  --ring: #9a5a0c;
-
-  --chart-1: #9a5a0c;
-  --chart-2: #3f7a56;
-  --chart-3: #2e3546;
-  --chart-4: #59627a;
-  --chart-5: #7a8298;
-
-  --sidebar: #f1ede4;
-  --sidebar-foreground: #181b24;
-  --sidebar-primary: #9a5a0c;
-  --sidebar-primary-foreground: #fffaf2;
-  --sidebar-accent: #f1ede4;
-  --sidebar-accent-foreground: #181b24;
-  --sidebar-border: rgba(24, 27, 36, 0.12);
-  --sidebar-ring: #9a5a0c;
-
+[data-theme="light"] {
   color-scheme: light;
-}
-
-/* No data-theme yet (pre-script / no-JS): follow system light preference. */
-@media (prefers-color-scheme: light) {
-  html:not([data-theme]) {
-    --paper: #faf8f3;
-    --paper-raised: #f1ede4;
-    --ink: #181b24;
-    --ink-dim: #2e3546;
-    --ink-muted: #59627a;
-    --ink-faint: #7a8298;
-    --ink-on-bone: #faf8f3;
-    --ember: #9a5a0c;
-    --ember-bright: #7c450a;
-    --ember-dim: #b07a3f;
-    --ember-faint: rgba(154, 90, 12, 0.1);
-    --ember-line: rgba(154, 90, 12, 0.4);
-    --ember-on: #fffaf2;
-    --sage: #3f7a56;
-    --sage-faint: rgba(63, 122, 86, 0.12);
-    --line: rgba(24, 27, 36, 0.12);
-    --line-strong: rgba(24, 27, 36, 0.22);
-    --grain-opacity: 0.03;
-    --background: #faf8f3;
-    --foreground: #2e3546;
-    --card: #f1ede4;
-    --card-foreground: #181b24;
-    --popover: #faf8f3;
-    --popover-foreground: #181b24;
-    --primary: #9a5a0c;
-    --primary-foreground: #fffaf2;
-    --secondary: #f1ede4;
-    --secondary-foreground: #2e3546;
-    --muted: #f1ede4;
-    --muted-foreground: #59627a;
-    --accent: #9a5a0c;
-    --accent-foreground: #fffaf2;
-    --destructive: #b3402f;
-    --border: rgba(24, 27, 36, 0.12);
-    --input: rgba(24, 27, 36, 0.12);
-    --ring: #9a5a0c;
-    --chart-1: #9a5a0c;
-    --chart-2: #3f7a56;
-    --chart-3: #2e3546;
-    --chart-4: #59627a;
-    --chart-5: #7a8298;
-    --sidebar: #f1ede4;
-    --sidebar-foreground: #181b24;
-    --sidebar-primary: #9a5a0c;
-    --sidebar-primary-foreground: #fffaf2;
-    --sidebar-accent: #f1ede4;
-    --sidebar-accent-foreground: #181b24;
-    --sidebar-border: rgba(24, 27, 36, 0.12);
-    --sidebar-ring: #9a5a0c;
-    color-scheme: light;
-  }
+  --background: #eef5e6;
+  --foreground: #12291c;
+  --card: #fbfdf8;
+  --card-foreground: #12291c;
+  --popover: #fbfdf8;
+  --popover-foreground: #12291c;
+  --primary: #1f5b3a;
+  --primary-foreground: #f1f8ec;
+  --secondary: #d3e6c9;
+  --secondary-foreground: #12291c;
+  --muted: #dcebd3;
+  --muted-foreground: #3c5746;
+  --accent: #c5dfbc;
+  --accent-foreground: #12291c;
+  --destructive: #a63a28;
+  --border: #a9c5a6;
+  --input: #a9c5a6;
+  --ring: #1f5b3a;
+  --brand: #1f5b3a;
 }
 
 @layer base {
-  html {
-    color-scheme: dark;
+  * {
+    @apply border-border outline-ring;
   }
-  html[data-theme="light"] {
-    color-scheme: light;
+  html {
+    @apply scroll-pt-24;
   }
   body {
-    background-color: var(--paper);
-    color: var(--ink-dim);
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.62;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    @apply bg-background font-sans text-lg leading-relaxed text-foreground antialiased;
   }
-  * {
-    border-color: var(--line);
+  h1,
+  h2,
+  h3 {
+    @apply font-heading leading-[0.92] font-extrabold text-balance uppercase;
+  }
+  p,
+  li {
+    @apply text-pretty;
   }
   ::selection {
-    background: var(--ember-faint);
-    color: var(--ember-bright);
+    @apply bg-primary text-primary-foreground;
   }
-  html[data-theme="light"] ::selection {
-    color: var(--ember);
-  }
-}
-
-/* Type utilities — map design tokens to reusable classes */
-@layer utilities {
-  .text-ink {
-    color: var(--ink);
-  }
-  .text-ink-dim {
-    color: var(--ink-dim);
-  }
-  .text-ink-muted {
-    color: var(--ink-muted);
-  }
-  .text-ink-faint {
-    color: var(--ink-faint);
-  }
-
-  .text-ember {
-    color: var(--ember);
-  }
-  .text-ember-bright {
-    color: var(--ember-bright);
-  }
-  .text-ember-dim {
-    color: var(--ember-dim);
-  }
-  .text-sage {
-    color: var(--sage);
-  }
-
-  .bg-paper {
-    background-color: var(--paper);
-  }
-  .bg-paper-raised {
-    background-color: var(--paper-raised);
-  }
-  .bg-ember {
-    background-color: var(--ember);
-  }
-  .bg-ember-faint {
-    background-color: var(--ember-faint);
-  }
-  .bg-sage-faint {
-    background-color: var(--sage-faint);
-  }
-
-  .border-line {
-    border-color: var(--line);
-  }
-  .border-line-strong {
-    border-color: var(--line-strong);
-  }
-  .border-ember {
-    border-color: var(--ember-line);
-  }
-  .border-ember-solid {
-    border-color: var(--ember);
-  }
-
-  /* Uppercase spaced label — nav, dossier keys, stat labels */
-  .label-upper {
-    font-family: var(--font-sans);
-    font-size: 10.56px;
-    font-weight: 500;
-    line-height: 17.11px;
-    letter-spacing: 2.32px;
-    text-transform: uppercase;
-  }
-
-  /* Mono body — terminal metadata */
-  .mono-body {
-    font-family: var(--font-mono);
-    font-size: 12.16px;
-    font-weight: 400;
-    line-height: 20.67px;
-  }
-
-  /* Mono micro-label — version, edition, barcode text */
-  .mono-label {
-    font-family: var(--font-mono);
-    font-size: 9.92px;
-    font-weight: 400;
-    line-height: 16.07px;
-    letter-spacing: 1.79px;
-    text-transform: uppercase;
-  }
-
-  .mono-micro {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    font-weight: 400;
-    line-height: 9px;
-    letter-spacing: 1.44px;
-    text-transform: uppercase;
-  }
-
-  /* CTA button label */
-  .btn-label {
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 17.82px;
-    letter-spacing: 1.32px;
-    text-transform: uppercase;
-  }
-
-  /* Ember-filled primary CTA — copper hit on black */
-  .btn-bone {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: var(--pad-y) var(--pad-x);
-    border-radius: var(--radius);
-    background: var(--ember);
-    color: var(--ember-on);
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 17.82px;
-    letter-spacing: 1.32px;
-    text-transform: uppercase;
-    border: 1px solid var(--ember);
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease,
-      border-color 0.15s ease;
-  }
-  .btn-bone:hover {
-    background: transparent;
-    color: var(--ember);
-    border-color: var(--ember);
-  }
-  .btn-bone:focus-visible {
-    outline: 2px solid var(--ember);
-    outline-offset: 3px;
-  }
-
-  /* Ghost / outline CTA */
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: var(--pad-y) var(--pad-x);
-    border-radius: var(--radius);
-    background: transparent;
-    color: var(--ink-dim);
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 17.82px;
-    letter-spacing: 1.32px;
-    text-transform: uppercase;
-    border: 1px solid var(--line);
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  .btn-ghost:hover {
-    border-color: var(--ember-line);
-    color: var(--ember);
-  }
-  .btn-ghost:focus-visible {
-    outline: 2px solid var(--ember);
-    outline-offset: 3px;
-  }
-
-  /* Dossier field row */
-  .dossier-key {
-    font-family: var(--font-sans);
-    font-size: 10.56px;
-    font-weight: 500;
-    line-height: 17.11px;
-    letter-spacing: 2.32px;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .dossier-val {
-    font-family: var(--font-sans);
-    font-size: 14.4px;
-    font-weight: 400;
-    line-height: 23.33px;
-    color: var(--ink-dim);
-  }
-
-  /* Decorative barcode bars — mostly ink, periodic ember ticks */
-  .barcode {
-    display: flex;
-    align-items: stretch;
-    gap: 2px;
-    height: 28px;
-  }
-  .barcode span {
-    display: block;
-    width: 1px;
-    background: var(--ink-faint);
-    opacity: 0.55;
-  }
-  .barcode span:nth-child(3n) {
-    width: 2px;
-  }
-  .barcode span:nth-child(5n) {
-    width: 1px;
-    opacity: 0.35;
-  }
-  .barcode span:nth-child(7n) {
-    width: 3px;
-    background: var(--ember);
-    opacity: 0.7;
-  }
-  .barcode span:nth-child(11n) {
-    background: var(--ember);
-    opacity: 0.45;
-  }
-}
-
-/* Line-mask reveal — outer clip, inner span translates up out of the mask. */
-.line-mask {
-  display: block;
-  overflow: hidden;
-}
-
-/* Honor reduced motion globally — Framer Motion respects this as well. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Splash lock — hide fixed nav while loader runs */
-html[data-splash="1"] [data-site-nav] {
-  visibility: hidden;
-  pointer-events: none;
 }

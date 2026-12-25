@@ -4,27 +4,32 @@ Personal engineer portfolio (repo `SakethKanchi/SakethKanchi`) — static Next.j
 export served from both Vercel and GitHub Pages off the same commit.
 
 ## Stack
-Next.js 16 App Router + React 19 + Tailwind v4 + TypeScript; pnpm 10.34.5 (`pnpm-lock.yaml`; not a monorepo).
+Next.js 16 App Router + React 19 + Tailwind v4 + shadcn/ui (`base-nova` style, on Base UI) + TypeScript; pnpm 10.34.5 (`pnpm-lock.yaml`; not a monorepo).
 
 ## Commands
 - Install: `pnpm install --frozen-lockfile`
 - Dev: `pnpm dev` → http://localhost:3000
 - Build: `pnpm build` (runs `sync:oss`, static export to `out/`)
 - Lint: `pnpm lint`. No typecheck script — `pnpm exec tsc --noEmit`.
-- QA: `pnpm qa` = 51 headless-Chromium checks (editorial + motion + a11y), all expect a server on `:3100`
+- QA: `pnpm qa` = 43 headless-Chromium checks (`scripts/qa.cjs`: 10 viewports, phone menu, smooth scroll, contrast, links, domain). Expects a server on `:3100`. Set `CHROMIUM_PATH` if Playwright's own browser is not installed.
 - Tests: none besides `pnpm qa`.
 
 ## Verify a change
 1. `pnpm dev` (:3000), then drive the changed route in a real browser per the
    `verify-web` skill — actual interaction, zero console errors. A green build is not verification.
 2. `pnpm lint` and `pnpm build` clean.
-3. Touched motion / a11y / editorial markup? `pnpm build`, serve the export
-   (`cd out && python3 -m http.server 3100`), then `pnpm qa` → 51/51.
+3. Touched layout, components, or content? `pnpm build`, serve the export
+   (`cd out && python3 -m http.server 3100`), then `pnpm qa` → 43/43.
 
 ## Conventions
 - Local branch is `master`, Pages deploys from `main`. Push `git push origin master:main` or nothing ships.
 - Both hosts serve from the root with no basePath (Vercel: `sakethkanchi.vercel.app`; Pages: `saketh.is-a.dev`). Any routing/asset change must be checked on both.
 - `pnpm start` does not work — `output: "export"` has no server runtime.
-- All copy is typed in `content/index.ts`; `selectedWork` index strings ("01".."06") are manual, renumber every entry when adding one.
-- Design tokens are Tailwind v4 `@theme` blocks in `app/globals.css` (Space Grotesk / Space Mono / Fraunces + shadcn semantic slots). No external design system.
+- All copy is typed in `content/index.ts` and synced from `~/Code/resume` (`Saketh_Kanchi_Resume.tex`, `PROFILE.md`, `projects/*.md`). Use only claims confirmed there. `public/resume.pdf` is a copy of `pdfs/resumes/Saketh_Kanchi_Resume.pdf` there. It must not contain a phone number.
+- A new project needs a `selectedWork` entry, a `projectDetails` entry, and an image in `lib/project-art.ts`, all with the same slug. Do not import images in `content/index.ts`: `scripts/sync-oss.ts` loads it in plain Node.
+- Theme: semantic shadcn tokens in `app/globals.css`, switched by `data-theme` on `<html>`. Dark is the default. The hero and contact sections set `data-theme="dark"` and stay dark in both themes.
+- Restyle a component in `components/ui/`, not at each use. Use Tailwind utilities for layout. Do not add per-component CSS.
+- Project images are 1600x1000 and show inside `components/laptop.tsx`. A new skill or stack item needs an entry in `lib/tech-icons.ts` (logos: `public/logos`, from svgl.app).
+- Motion: Lenis for scrolling, `motion/react` for reveals and laptop lids. Every animation needs a `motion-reduce:` fallback. Section links must be plain `<a>` tags so Lenis can handle them.
+- `shadcn add` writes `import { cn } from "cn"` and installs `cn`. Change the import to `@/lib/utils` and remove the package.
 - QA scripts assert on real selectors and rot silently. On a QA failure, confirm the selector still exists before "fixing" the component.

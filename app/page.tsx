@@ -1,21 +1,22 @@
-import { Intro } from "@/components/intro";
-import { WorkSection } from "@/components/work-section";
-import { ExperienceSection } from "@/components/experience-section";
-import { EducationSection } from "@/components/education-section";
-import { OssSection } from "@/components/oss-section";
-import { AboutSection } from "@/components/about-section";
-import { ContactSection } from "@/components/contact-section";
+import { About, Skills } from "@/components/about";
+import { Background } from "@/components/background";
+import { Certifications } from "@/components/certifications";
+import { Contact } from "@/components/contact";
+import { Experience } from "@/components/experience";
+import { Hero } from "@/components/hero";
+import { Work } from "@/components/work";
 
 export default function Home() {
   return (
     <>
-      <Intro />
-      <WorkSection />
-      <ExperienceSection />
-      <EducationSection />
-      <OssSection />
-      <AboutSection />
-      <ContactSection />
+      <Hero />
+      <About />
+      <Skills />
+      <Experience />
+      <Work />
+      <Certifications />
+      <Background />
+      <Contact />
     </>
   );
 }

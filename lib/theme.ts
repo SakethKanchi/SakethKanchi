@@ -1,38 +1,16 @@
 export const THEME_KEY = "theme";
 export type Theme = "light" | "dark";
 
-export function isTheme(value: string | null): value is Theme {
-  return value === "light" || value === "dark";
-}
+/** Runs before first paint. Dark is the design's default; light is opt-in. */
+export const THEME_BOOTSTRAP = `try{if(localStorage.getItem("${THEME_KEY}")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
-export function systemTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  return window.matchMedia("(prefers-color-scheme: light)").matches
-    ? "light"
-    : "dark";
-}
-
-export function getStoredTheme(): Theme | null {
+export function toggleTheme() {
+  const root = document.documentElement;
+  const next: Theme = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = next;
   try {
-    const value = localStorage.getItem(THEME_KEY);
-    return isTheme(value) ? value : null;
+    localStorage.setItem(THEME_KEY, next);
   } catch {
-    return null;
-  }
-}
-
-export function readDomTheme(): Theme {
-  if (typeof document === "undefined") return "dark";
-  return document.documentElement.getAttribute("data-theme") === "light"
-    ? "light"
-    : "dark";
-}
-
-export function applyTheme(theme: Theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  try {
-    localStorage.setItem(THEME_KEY, theme);
-  } catch {
-    // Private mode — still apply for this session.
+    // Private mode: the choice still applies to this page.
   }
 }

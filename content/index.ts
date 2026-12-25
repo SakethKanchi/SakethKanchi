@@ -1,9 +1,8 @@
 // Content module — single source of truth for the portfolio.
-// Traceability: every string traces to either
-//   ~/Code/resume/Saketh_Kanchi_Resume.tex                (hero, summary, skills, edu, certs, OSS)
-//   ~/Code/resume/projects/*.md                           (verbatim project copy)
-//   ~/Code/resume/projects/portfolio-website-build-brief.md (role/tagline overrides, WIP callout)
-// No fabricated metrics, quotes, PRs, or jobs. See build-portfolio-v1 task 2.7.
+// Traceability: every string traces to ~/Code/resume:
+//   Saketh_Kanchi_Resume.tex   experience, skills, education, certifications, open source
+//   PROFILE.md, projects/*.md  project copy, and claims marked unverified (never use those)
+// No fabricated metrics, quotes, PRs, or jobs. Last synced 2026-12-24.
 
 export type Url = string;
 
@@ -23,38 +22,36 @@ export interface StackChip {
 }
 
 export interface Project {
-  index: string; // "01".."05"
-  total: string; // "05"
+  /** Dossier route: /projects/[slug]. Also keys the artwork in lib/project-art.ts. */
+  slug: string;
   title: string;
-  discipline: string;
   oneLine: string;
   stack: string[];
   metric?: string;
-  /** Renders a "Flagship" chip. Unused while RagBench is shelved. */
-  isFlagship?: boolean;
-  statusCallout?: string;
-  href?: Url;          // primary CTA
-  hrefLabel?: string;  // "Read the build →" | "GitHub ↗" | "Marketplace ↗"
-  // Secondary links: repo / registry / landing. Rendered after the primary CTA.
-  secondaryLinks?: { href: Url; label: string }[];
+  links: { href: Url; label: string }[];
 }
 
 export interface JourneyStop {
-  index: string; // "01".."04"
   company: string;
   role: string;
   dates: string;
   location: string;
-  bullets?: string[]; // jobs only; degrees render lines only
-  // Lines-only aux info (e.g. GPA). Rendered as a subline under the degree.
-  auxLines?: string[];
-  isJob: boolean;
+  bullets: string[];
+}
+
+export interface Degree {
+  school: string;
+  degree: string;
+  date: string;
+  location: string;
+  gpa: string;
 }
 
 export interface OssEntry {
-  index: string; // "01".."03"
-  repo: string;  // "adi1090x/widgets"
+  repo: string; // "adi1090x/widgets"
   repoUrl: Url;
+  /** Direct link to the merged PR, when there is a single one. */
+  prUrl?: Url;
   prContext: string;
   // Hardcoded floor from resume — refreshed by scripts/sync-oss.ts at build time.
   starsFloor: number;
@@ -68,14 +65,16 @@ export interface SkillGroup {
 export interface Cert {
   name: string;
   issuer: string;
-  year: number;
+  code?: string;
+  date: string;
+  /** Keys the official badge artwork in components/certifications.tsx. */
+  badge: "aws" | "microsoft" | "oracle-oci" | "oracle-java";
 }
 
 export interface About {
-  // Verbatim from resume \roleSummary (fullstack variant).
-  paragraph: string;
-  currently: string[]; // 3 mono lines
-  skills: SkillGroup[]; // 5 groups, fullstack order
+  lead: string;
+  body: string;
+  skills: SkillGroup[];
   certifications: Cert[];
 }
 
@@ -133,10 +132,8 @@ export interface ProjectDetail {
 
 export const profile: Profile = {
   name: "Saketh Kanchi",
-  // Brief §home-shell spec: role line is "Full-Stack AI Engineer"
-  // (resume \roleHeadline fullstack variant reads "Full-Stack Engineer"; brief overrides).
   role: "Full-Stack AI Engineer",
-  tagline: "RAG systems, LLM integrations, and production full-stack features.",
+  tagline: "I build voice agents, RAG systems, and the production software around them.",
   github: "https://github.com/SakethKanchi",
   linkedin: "https://linkedin.com/in/saketh-kanchi/",
   email: "sakethkanchi3@gmail.com",
@@ -149,74 +146,55 @@ export const profile: Profile = {
 
 export const selectedWork: Project[] = [
   {
-    index: "01",
-    total: "05",
-    title: "drive-rag",
-    discipline: "Edge RAG System",
-    oneLine:
-      "BYOK Retrieval-Augmented Generation app that answers natural-language questions over the documents in a Google Drive folder. Ships edge-only on Cloudflare Workers, Vectorize, and Workers AI — no server to run for queries.",
-    stack: ["Cloudflare Workers", "Workers AI (bge-base + llama-3-8b)", "Vectorize", "Google Drive API + OAuth", "discord.js"],
-    href: "/projects/drive-rag",
-    hrefLabel: "Read the build →",
-    secondaryLinks: [{ href: "https://github.com/SakethKanchi/drive-rag", label: "GitHub ↗" }],
-  },
-  {
-    index: "02",
-    total: "05",
+    slug: "parley",
     title: "Parley",
-    discipline: "Audio / Multi-process Bot",
     oneLine:
-      "Open-source, self-hosted Discord bot that records voice channels, transcribes audio locally via a Python faster-whisper sidecar, and generates structured AI meeting notes. Privacy-first — no cloud audio upload.",
-    stack: ["Node.js + discord.js", "Python + faster-whisper", "FastAPI", "node:sqlite + FTS5", "Pluggable LLMs (Gemini/OpenAI/Ollama)"],
-    href: "/projects/parley",
-    hrefLabel: "Read the build →",
-    secondaryLinks: [
-      { href: "https://github.com/SakethKanchi/parley", label: "GitHub ↗" },
-      { href: "https://sakethkanchi.github.io/parley-landing/", label: "Landing ↗" },
+      "Self-hosted Discord bot that records several voice channels at once, tells speakers apart by their audio streams, transcribes locally, and writes the meeting notes and action items.",
+    stack: ["Node.js", "Python", "faster-whisper", "FastAPI", "SQLite FTS5"],
+    links: [
+      { href: "https://github.com/SakethKanchi/parley", label: "GitHub" },
+      { href: "https://sakethkanchi.github.io/parley-landing/", label: "Demo" },
     ],
   },
   {
-    index: "03",
-    total: "05",
-    title: "tracker",
-    discipline: "Developer Tool / CLI",
+    slug: "tracker",
+    title: "AI Usage Tracker",
     oneLine:
-      "One terminal command that shows the remaining quota on every AI subscription you own — Claude, Grok, Codex, Gemini, and OpenAI — instead of logging into five dashboards to find out who still has budget. Published on PyPI as ai-quota-tracker.",
-    stack: ["Python 3.11+", "SQLite", "OAuth 2.0 / OIDC refresh", "httpx + rich", "Discord webhook"],
-    metric: "5 providers, one dashboard",
-    href: "/projects/tracker",
-    hrefLabel: "Read the build →",
-    secondaryLinks: [
-      { href: "https://github.com/SakethKanchi/tracker", label: "GitHub ↗" },
-      { href: "https://pypi.org/project/ai-quota-tracker/", label: "PyPI ↗" },
+      "Terminal dashboard for usage, quotas, and key health across six AI providers. Published on PyPI as ai-quota-tracker.",
+    stack: ["Python", "SQLite", "OAuth/OIDC", "PyPI"],
+    metric: "One schema fix took the database from 808 MB to 9.1 MB",
+    links: [
+      { href: "https://github.com/SakethKanchi/tracker", label: "GitHub" },
+      { href: "https://pypi.org/project/ai-quota-tracker/", label: "PyPI" },
     ],
   },
   {
-    index: "04",
-    total: "05",
-    title: "Kitty — Visual Studio Code Theme",
-    discipline: "Developer Tool / Theme",
+    slug: "kitty-vscode-theme",
+    title: "Kitty for VS Code",
     oneLine:
-      "A production color theme extension for Visual Studio Code, published on the Marketplace with a real user base and accessibility-driven iteration.",
-    stack: ["Node.js", "VS Code Extension API", "JSON token themes", "vsce"],
-    metric: "10,000+ downloads",
-    href: "/projects/kitty-vscode-theme",
-    hrefLabel: "Read the build →",
-    secondaryLinks: [{ href: "https://marketplace.visualstudio.com/items?itemName=SakethKanchi.kitty-vscode-theme", label: "Marketplace ↗" }],
+      "Color theme covering editor colors, syntax scopes, and UI chrome, with color-blind fixes shipped from user feedback.",
+    stack: ["VS Code Extension API", "JSON", "vsce"],
+    metric: "15,000+ Marketplace installs",
+    links: [
+      { href: "https://marketplace.visualstudio.com/items?itemName=SakethKanchi.kitty-vscode-theme", label: "Marketplace" },
+    ],
   },
   {
-    index: "05",
-    total: "05",
+    slug: "drive-rag",
+    title: "Drive RAG",
+    oneLine:
+      "Answers questions over a Google Drive folder from the web, a terminal, or Discord, using your own Cloudflare and Google accounts.",
+    stack: ["Cloudflare Workers", "Workers AI", "Vectorize", "discord.js"],
+    links: [{ href: "https://github.com/SakethKanchi/drive-rag", label: "GitHub" }],
+  },
+  {
+    slug: "multiple-disease-prediction",
     title: "Multiple Disease Prediction",
-    discipline: "ML Comparison / Streamlit",
     oneLine:
-      "A machine-learning web app that predicts the likelihood of multiple diseases — Diabetes, Heart Disease, and Parkinson's — from user-entered health metrics. Multi-page Streamlit interface over pre-trained ML models.",
-    stack: ["Python", "Streamlit", "Scikit-learn", "Pandas + NumPy", "Kaggle datasets"],
-    // Brief/task 5.6 originally left this unlinked as a private study artifact;
-    // the repo is in fact public (verified 200), so it now links out like the rest.
-    href: "/projects/multiple-disease-prediction",
-    hrefLabel: "Read the build →",
-    secondaryLinks: [{ href: "https://github.com/SakethKanchi/Multiple_Disease_Prediction", label: "GitHub ↗" }],
+      "Streamlit app that predicts diabetes, heart disease, and Parkinson's from health metrics, with a separate classifier for each.",
+    stack: ["Python", "scikit-learn", "Streamlit", "Pandas"],
+    metric: "77.3% test accuracy on the diabetes set, best of 6 classifiers",
+    links: [{ href: "https://github.com/SakethKanchi/Multiple_Disease_Prediction", label: "GitHub" }],
   },
 ];
 
@@ -224,86 +202,71 @@ export const selectedWork: Project[] = [
 // journey
 // ---------------------------------------------------------------------------
 
-// Synced with ~/Code/resume FullStackAI variant (2026-08-17).
 export const experience: JourneyStop[] = [
   {
-    index: "01",
     company: "Fund Flow OS",
     role: "Full Stack AI Engineer",
     dates: "Dec 2025 – Present",
     location: "Jersey City, NJ",
-    isJob: true,
     bullets: [
-      "Own customer-facing features end to end in React, Node.js, and REST APIs; integrated Apollo.io so the product auto-enriches and stores 500+ lead records.",
-      "Shipped production RAG with pgvector/BM25 hybrid retrieval, Reciprocal Rank Fusion, cross-encoder reranking, and LiteLLM routing across Gemini 2.5, GPT-4o, and Claude 3.5; added nightly golden-dataset regression evaluation in CI.",
-      "Cut monthly hosting costs by ~80% by migrating long-running workloads from Vercel to Fly.io and redesigning the deployment architecture for production.",
+      "Built a multi-tenant AI voice receptionist with Vapi and TypeScript that routes calls by the number dialed.",
+      "Added tools so callers can book meetings by voice. Built and tested the call brief for the custom LLM endpoint.",
+      "Cut SMS inbox load from 1,144 ms to 472 ms on 200k test messages by rewriting and parallelizing SQL queries.",
+      "Fixed HTML injection and races that let campaigns exceed quotas, repeat sends, or run up to 7 days after pause.",
+      "Enforced consent, opt-outs, and calling hours for outreach. Gated releases on 216 local HTTP tests.",
+      "Made Stripe ACH charges idempotent across overlapping jobs and queued payments in a retrying outbox.",
     ],
   },
   {
-    index: "02",
     company: "SideQuest",
     role: "Software Engineer, Automation",
     dates: "Jun 2025 – Dec 2025",
     location: "Jersey City, NJ",
-    isJob: true,
     bullets: [
-      "Led automation work for a small eng team: shipped internal tools (Instagram data scraper, Google Apps Script jobs) that removed recurring manual data entry.",
-      "Built an AI quest-generation pipeline (Foursquare Places API, Google Gemini, Unsplash) with batch processing and retries to fetch, enrich, and categorize points of interest.",
-      "Automated Mapbox tileset generation from PostgreSQL/GeoJSON, powering dynamic location-based quest maps in the product.",
+      "Generated quests from 10,000+ Foursquare places with Gemini, batching requests and retrying failures.",
+      "Enabled Q&A over 40+ internal Drive docs (50+ queries/day) with Cloudflare Workers and Vectorize.",
+      "Replaced 10+ hrs/week of manual data entry for engineers with Instagram scrapers and Apps Script jobs.",
+      "Built Flutter leaderboard, friend, and post-upload services on GraphQL, with service test suites.",
+      "Automated Mapbox tileset generation from PostgreSQL/GeoJSON for quest maps across 20+ cities.",
     ],
   },
   {
-    index: "03",
     company: "Montalvo Technologies",
     role: "Software Engineer",
     dates: "Jul 2023 – Mar 2024",
-    location: "Hyderabad, TG",
-    isJob: true,
+    location: "Hyderabad, India",
     bullets: [
-      "Built full-stack MERN applications with React interfaces, Node.js/Express APIs, and MongoDB persistence.",
-      "Implemented CRUD workflows and authentication across frontend and backend application layers.",
-      "Added API error handling and debugged application behavior across common request failures.",
+      "Built internal dashboards on React, Node.js/Express, and MongoDB; owned auth, CRUD, and error handling.",
+      "Engineered features and trained scikit-learn classifiers (75%+ accuracy) and clusterers; deployed with Docker.",
+      "Tested AWS deployment templates to standardize launches; debugged config errors in production containers.",
     ],
   },
   {
-    index: "04",
     company: "TechBulls",
     role: "Web Development Intern",
     dates: "Jan 2022 – Jul 2022",
-    location: "Hyderabad, TG",
-    isJob: true,
+    location: "Hyderabad, India",
     bullets: [
-      "Integrated a Python stock-price data feed and validated incoming market data for a financial visualization application.",
-      "Added automated tests for data-processing and calculation logic to verify expected outputs.",
-      "Built an interactive React/TypeScript interface with Perspective to visualize price movements.",
+      "Built React/TypeScript stock charts with Perspective, integrating a Python price feed.",
+      "Caught null and missing ticks from the price API before they blanked or spiked charts; tested the calculations.",
     ],
   },
 ];
 
-export const education: JourneyStop[] = [
+export const education: Degree[] = [
   {
-    index: "01",
-    company: "Stevens Institute of Technology",
-    role: "M.S. Computer Science",
-    dates: "Dec 2025",
+    school: "Stevens Institute of Technology",
+    degree: "M.S. Computer Science",
+    date: "Dec 2025",
     location: "Hoboken, NJ",
-    isJob: false,
-    auxLines: [
-      "GPA 3.83/4.0",
-      "Coursework: Machine Learning, Algorithms, Intro to Cyber Security, Financial Analytics",
-    ],
+    gpa: "3.83/4.0",
   },
   {
-    index: "02",
-    company: "Gandhi Institute of Technology and Management",
-    role: "B.S. Computer Science",
-    dates: "Jun 2023",
-    location: "Hyderabad, TG",
-    isJob: false,
-    auxLines: [
-      "GPA 8.29/10.0",
-      "Coursework: Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks",
-    ],
+    school: "Gandhi Institute of Technology and Management",
+    degree: "B.Tech in Computer Science",
+    date: "Jun 2023",
+    location: "Hyderabad, India",
+    gpa: "8.29/10.0",
   },
 ];
 
@@ -313,25 +276,26 @@ export const education: JourneyStop[] = [
 
 export const oss: OssEntry[] = [
   {
-    index: "01",
-    repo: "adi1090x/widgets",
-    repoUrl: "https://github.com/adi1090x/widgets",
-    prContext: "Merged PR adding new color schemes.",
-    starsFloor: 800,
+    repo: "OpenMouse-Project/mouse-protocol",
+    repoUrl: "https://github.com/OpenMouse-Project/mouse-protocol",
+    prUrl: "https://github.com/OpenMouse-Project/mouse-protocol/pull/44",
+    prContext:
+      "Fixed PAW3395 DPI decoding and VXE mouse detection in the TypeScript HID driver, with tests.",
+    starsFloor: 50,
   },
   {
-    index: "02",
     repo: "nyxxbit/discord-quest-completer",
     repoUrl: "https://github.com/nyxxbit/discord-quest-completer",
-    prContext: "Merged PR adding a Python port of the relay.",
+    prUrl: "https://github.com/nyxxbit/discord-quest-completer/pull/41",
+    prContext:
+      "Added a standard-library Python port of the PowerShell relay for Linux and macOS.",
     starsFloor: 260,
   },
   {
-    index: "03",
-    repo: "catppuccin/youtube",
-    repoUrl: "https://github.com/catppuccin/youtube",
-    prContext: "Merged PR fixing metadata card rendering.",
-    starsFloor: 156,
+    repo: "adi1090x/widgets",
+    repoUrl: "https://github.com/adi1090x/widgets",
+    prContext: "Added new color schemes to a Linux desktop customization framework.",
+    starsFloor: 800,
   },
 ];
 
@@ -340,42 +304,65 @@ export const oss: OssEntry[] = [
 // ---------------------------------------------------------------------------
 
 export const about: About = {
-  // Verbatim from FullStackAI resume variant summary (2026-08-17).
-  paragraph:
-    "Full Stack AI Engineer who builds customer-facing products in React and Node.js and carries features through APIs, data, testing, and deployment. At Fund Flow OS, shipped production RAG, enriched 500+ lead records, and cut hosting costs by ~80%.",
-  currently: [
-    "Building a RAG retrieval quality lab",
-    "Full Stack AI Engineer at Fund Flow OS",
-    "Based in Plainsboro, NJ",
-  ],
-  // Groups mirror the FullStackAI resume variant skills section.
+  lead: "I take AI features from idea to production, and I keep owning them after deploy.",
+  body: "At Fund Flow OS I built an AI voice receptionist that books meetings during the call, cut SMS inbox load from 1,144 ms to 472 ms, and made Stripe ACH charges safe to retry. Before that, at SideQuest, I turned 10,000+ places into quests with Gemini and set up Q&A over the team’s internal docs. I’m based in Plainsboro, NJ.",
   skills: [
     {
-      label: "Languages & Frameworks",
-      items: ["JavaScript/TypeScript", "React.js", "Node.js", "Python", "SQL", "FastAPI"],
+      label: "AI and LLMs",
+      items: ["Claude API", "OpenAI API", "Gemini API", "AI agents (tool calling)", "RAG", "Embeddings", "Vector search", "Vapi", "Ollama"],
     },
     {
-      label: "AI Systems",
-      items: ["RAG", "Hybrid Retrieval", "BM25", "pgvector", "Reranking", "Vector Embeddings", "LLM Evaluation", "LiteLLM"],
+      label: "Languages and frontend",
+      items: ["Python", "TypeScript", "JavaScript", "Dart", "SQL", "React", "Next.js", "Flutter", "Tailwind CSS", "Zod"],
     },
     {
-      label: "Databases & APIs",
-      items: ["PostgreSQL", "SQLite", "REST APIs", "GraphQL", "OAuth/OIDC"],
+      label: "Backend",
+      items: ["Node.js", "Express", "FastAPI", "REST APIs", "GraphQL", "OAuth/OIDC", "Stripe", "Twilio"],
     },
     {
-      label: "Cloud & Delivery",
-      items: ["Fly.io", "Vercel", "Cloudflare Workers", "Docker", "Linux", "GitHub Actions", "CI/CD"],
+      label: "Databases",
+      items: ["PostgreSQL", "Supabase (RLS)", "Drizzle ORM", "MongoDB", "SQLite"],
     },
     {
-      label: "Testing & Tools",
-      items: ["Pytest", "Playwright", "Postman", "Git"],
+      label: "Cloud and DevOps",
+      items: ["AWS", "Git", "GitHub Actions (CI/CD)", "Docker", "Linux", "Vercel", "Fly.io", "Cloudflare Workers", "Sentry"],
+    },
+    {
+      label: "Build and testing",
+      items: ["pnpm", "Turborepo", "Vite", "Chrome Extensions (MV3)", "Vitest", "Playwright", "unittest"],
+    },
+    {
+      label: "AI coding tools",
+      items: ["Claude Code", "GitHub Copilot", "Cursor"],
     },
   ],
   certifications: [
     {
-      name: "Oracle Cloud Infrastructure 2025 AI Foundations Associate",
+      name: "AWS Certified Machine Learning Engineer - Associate",
+      issuer: "Amazon Web Services",
+      code: "MLA-C01",
+      date: "Oct 2026",
+      badge: "aws",
+    },
+    {
+      name: "Azure AI Apps and Agents Developer Associate",
+      issuer: "Microsoft",
+      code: "AI-103",
+      date: "Sep 2026",
+      badge: "microsoft",
+    },
+    {
+      name: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
       issuer: "Oracle",
-      year: 2025,
+      date: "Sep 2025",
+      badge: "oracle-oci",
+    },
+    {
+      name: "Oracle Certified Associate, Java SE 8 Programmer",
+      issuer: "Oracle",
+      code: "1Z0-808",
+      date: "Mar 2023",
+      badge: "oracle-java",
     },
   ],
 };
@@ -422,7 +409,7 @@ export const about: About = {
 export const projectDetails: ProjectDetail[] = [
   {
     slug: "drive-rag",
-    title: "drive-rag",
+    title: "Drive RAG",
     disciplineTag: "Applied AI / Retrieval",
     summary:
       "A BYOK Retrieval-Augmented Generation app that answers natural-language questions over a Google Drive folder, running entirely on Cloudflare's edge.",
@@ -459,7 +446,7 @@ export const projectDetails: ProjectDetail[] = [
     ],
     statusCallout:
       "Working end to end across all three query surfaces. BYOK by design: .env, .dev.vars, and secrets/ are gitignored, production credentials go through wrangler secret put, and no keys live in the repo. Worker tests run under @cloudflare/vitest-pool-workers.",
-    links: [{ label: "GitHub ↗", href: "https://github.com/SakethKanchi/drive-rag" }],
+    links: [{ label: "GitHub", href: "https://github.com/SakethKanchi/drive-rag" }],
   },
   {
     slug: "parley",
@@ -500,16 +487,16 @@ export const projectDetails: ProjectDetail[] = [
     statusCallout:
       "Open source and self-hostable, with a landing page. Privacy-first by construction: audio never leaves the host machine during transcription.",
     links: [
-      { label: "GitHub ↗", href: "https://github.com/SakethKanchi/parley" },
-      { label: "Landing ↗", href: "https://sakethkanchi.github.io/parley-landing/" },
+      { label: "GitHub", href: "https://github.com/SakethKanchi/parley" },
+      { label: "Landing", href: "https://sakethkanchi.github.io/parley-landing/" },
     ],
   },
   {
     slug: "tracker",
-    title: "tracker",
+    title: "AI Usage Tracker",
     disciplineTag: "Developer Tool / CLI",
     summary:
-      "One terminal command that shows the remaining quota on every AI subscription you own — Claude, Grok, Codex, Gemini, and OpenAI. Published on PyPI as ai-quota-tracker.",
+      "One terminal command for usage, quotas, and key health across Claude, Grok, Codex, Gemini, OpenAI, and Z.ai. Published on PyPI as ai-quota-tracker.",
     stack: [
       { label: "Python 3.11+", note: "argparse CLI, rich TUI" },
       { label: "SQLite", note: "Usage samples, token history, backoff state" },
@@ -518,11 +505,11 @@ export const projectDetails: ProjectDetail[] = [
       { label: "GitHub Actions", note: "CI + PyPI trusted publishing (OIDC)" },
     ],
     whatItIs:
-      "An open-source Python CLI that shows the remaining quota on every AI subscription you own in one terminal command. Instead of logging into Claude, Grok, Codex, Gemini, and OpenAI separately to answer \"who still has quota?\", tracker imports the credentials the official CLIs already wrote, polls each provider's usage endpoint, and renders one dashboard.",
+      "An open-source Python CLI that shows the remaining quota on every AI subscription you own in one terminal command. Instead of logging into Claude, Grok, Codex, Gemini, OpenAI, and Z.ai separately to answer \"who still has quota?\", tracker imports the credentials the official CLIs already wrote, polls each provider's usage endpoint, and renders one dashboard.",
     whyItExists:
-      "Paying for five AI subscriptions means five separate dashboards and no single answer to the only question that matters mid-task: which account still has budget? The data already exists on disk in each CLI's credential store — it just was not being read in one place.",
+      "Paying for several AI subscriptions means a separate dashboard for each and no single answer to the only question that matters mid-task: which account still has budget? The data already exists on disk in each CLI's credential store — it just was not being read in one place.",
     surfaces: [
-      { route: "tracker list", name: "Dashboard", role: "Per-account progress bars across all five providers" },
+      { route: "tracker list", name: "Dashboard", role: "Per-account progress bars across all six providers" },
       { route: "tracker status", name: "One-liner", role: "Compact summary plus the account with most headroom" },
       { route: "tracker list --watch", name: "Live mode", role: "In-place redraw on an interval" },
       { route: "tracker tokens", name: "History", role: "Token and cost history out of SQLite" },
@@ -543,18 +530,18 @@ export const projectDetails: ProjectDetail[] = [
       },
     ],
     statusCallout:
-      "Public, open source, and published on PyPI as ai-quota-tracker (v0.2.2) — install with uv tool install, pipx, or pip. Releases are automated with GitHub Actions trusted publishing (OIDC, no stored token): pushing a version tag builds, verifies tag matches version, smoke-tests the wheel in a clean venv, then publishes. Regression tests run in CI on Python 3.11-3.13.",
+      "Public, open source, and published on PyPI as ai-quota-tracker. Install with uv tool install, pipx, or pip. Releases are automated with GitHub Actions trusted publishing (OIDC, no stored token): pushing a version tag builds, verifies tag matches version, smoke-tests the wheel in a clean venv, then publishes. Regression tests run in CI on Python 3.11-3.13.",
     links: [
-      { label: "GitHub ↗", href: "https://github.com/SakethKanchi/tracker" },
-      { label: "PyPI ↗", href: "https://pypi.org/project/ai-quota-tracker/" },
+      { label: "GitHub", href: "https://github.com/SakethKanchi/tracker" },
+      { label: "PyPI", href: "https://pypi.org/project/ai-quota-tracker/" },
     ],
   },
   {
     slug: "kitty-vscode-theme",
-    title: "Kitty — Visual Studio Code Theme",
+    title: "Kitty for VS Code",
     disciplineTag: "Developer Tool / Theme",
     summary:
-      "A production VS Code color theme published on the Marketplace with 10,000+ downloads and a near 5-star rating.",
+      "A production VS Code color theme published on the Marketplace with 15,000+ installs.",
     stack: [
       { label: "VS Code Extension API", note: "Theme contribution points" },
       { label: "JSON token themes", note: "Editor, syntax scopes, UI chrome" },
@@ -562,7 +549,7 @@ export const projectDetails: ProjectDetail[] = [
       { label: "Semantic versioning", note: "Release discipline" },
     ],
     whatItIs:
-      "A production color theme extension for Visual Studio Code, published on the Marketplace with 10,000+ downloads and a near 5-star rating. It covers editor colors, syntax token scopes, and UI chrome as one coherent system.",
+      "A production color theme extension for Visual Studio Code, published on the Marketplace with 15,000+ installs. It covers editor colors, syntax token scopes, and UI chrome as one coherent system.",
     whyItExists:
       "It started as a personal theme and became a maintained product once other developers depended on it. That shift is the interesting part: shipping to thousands of strangers turns color choices into accessibility decisions with real consequences.",
     highlights: [
@@ -579,7 +566,7 @@ export const projectDetails: ProjectDetail[] = [
       "Live and maintained on the VS Code Marketplace with a real, ongoing user base.",
     links: [
       {
-        label: "Marketplace ↗",
+        label: "Marketplace",
         href: "https://marketplace.visualstudio.com/items?itemName=SakethKanchi.kitty-vscode-theme",
       },
     ],
@@ -606,10 +593,16 @@ export const projectDetails: ProjectDetail[] = [
       { route: "Heart Disease", name: "Predictor", role: "Classifier over clinical features" },
       { route: "Parkinson's", name: "Predictor", role: "Classifier over voice-measure features" },
     ],
+    highlights: [
+      {
+        title: "Six classifiers, one winner",
+        body: "I benchmarked six classifiers on the diabetes set. Logistic regression led at 77.3% test accuracy, ahead of SVM at 76.6% and KNN at 75.3%.",
+      },
+    ],
     statusCallout:
       "Complete academic project. Models are trained offline on public Kaggle datasets, serialized, and loaded at runtime for inference. It is a learning exercise, not a medical device, and makes no clinical claims.",
     links: [
-      { label: "GitHub ↗", href: "https://github.com/SakethKanchi/Multiple_Disease_Prediction" },
+      { label: "GitHub", href: "https://github.com/SakethKanchi/Multiple_Disease_Prediction" },
     ],
   },
 ];
