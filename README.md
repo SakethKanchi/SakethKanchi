@@ -1,118 +1,67 @@
-<div align="center">
+<a href="https://saketh.is-a.dev/"><img src="assets/profile/banner.webp" width="100%" alt="Saketh Kanchi, Full-Stack AI Engineer" /></a>
 
-<table width="100%">
+I build products from the database to the interface, with AI where it helps. At Fund Flow OS I work on voice AI, messaging, and payments. I have a master's in computer science from Stevens Institute of Technology.
+
+**[Portfolio](https://saketh.is-a.dev/)** · **[Resume](https://saketh.is-a.dev/resume.pdf)** · **[LinkedIn](https://linkedin.com/in/saketh-kanchi/)** · **[Email](mailto:sakethkanchi3@gmail.com)**
+
+## Projects
+
+<table>
 <tr>
-<td width="64%" valign="middle">
-<p><sub>BRIEF · sakethkanchi</sub></p>
-<h1>Saketh</h1>
-<h2>FullStack & AI Engineer</h2>
-<p>Building useful software and sharing the work in public.</p>
-<p><strong>● Building and sharing work in public</strong></p>
-<p><sub>Based in NJ</sub></p>
-<p><a href="https://github.com/sakethkanchi">GitHub</a> &nbsp;·&nbsp; <a href="https://sakethkanchi.vercel.app/">Website</a></p>
+<td width="50%" valign="top">
+<a href="https://github.com/SakethKanchi/parley"><img src="assets/projects/small/parley.webp" alt="Parley meeting notes on a monitor" /></a>
+<h3><a href="https://github.com/SakethKanchi/parley">Parley</a></h3>
+<p>Self-hosted Discord bot that records voice meetings, transcribes each speaker locally, and writes the notes and action items.</p>
 </td>
-<td width="36%" valign="middle" align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/portrait?username=sakethkanchi&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F70198692%3Fu%3Dd9ebf82b382c39aa65031df9ab58ae541db40081%26v%3D4&color=1&v=recruiter-portrait-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/portrait?username=sakethkanchi&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F70198692%3Fu%3Dd9ebf82b382c39aa65031df9ab58ae541db40081%26v%3D4&color=1&v=recruiter-portrait-1&mode=dark" width="240px" alt="Saketh animated colored ASCII portrait" />
-</picture>
+<td width="50%" valign="top">
+<a href="https://github.com/SakethKanchi/tracker"><img src="assets/projects/small/tracker.webp" alt="AI Usage Tracker dashboard on a monitor" /></a>
+<h3><a href="https://github.com/SakethKanchi/tracker">AI Usage Tracker</a></h3>
+<p>Terminal dashboard for usage and quotas across six AI providers. On <a href="https://pypi.org/project/ai-quota-tracker/">PyPI</a> as <code>ai-quota-tracker</code>.</p>
 </td>
 </tr>
-</table>
-</div>
-
-<!-- <h2>What teams can evaluate quickly</h2>
-
-<table width="100%">
 <tr>
-<td width="33%" valign="top"><h3>Role fit</h3><p>FullStack & AI Engineer</p></td>
-<td width="33%" valign="top"><h3>Public proof</h3><p>20 repositories · 33 stars</p></td>
-<td width="33%" valign="top"><h3>Momentum</h3><p>1,823 contributions · 140 active days</p></td>
-</tr>
-</table> -->
-
-<!-- <p><sub>Building useful software and sharing the work in public.</sub></p> -->
-
-<h2>Proof at a glance</h2>
-
-<!-- <table width="100%">
-<tr>
-<td width="25%" align="center"><strong>20</strong><br /><sub>Repositories</sub></td>
-<td width="25%" align="center"><strong>33</strong><br /><sub>Stars</sub></td>
-<td width="25%" align="center"><strong>1,823</strong><br /><sub>Contributions</sub></td>
-<td width="25%" align="center"><strong>4</strong><br /><sub>Followers</sub></td>
-</tr>
-</table> -->
-
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stats?username=sakethkanchi&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F70198692%3Fu%3Dd9ebf82b382c39aa65031df9ab58ae541db40081%26v%3D4&v=recruiter-stats-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/stats?username=sakethkanchi&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F70198692%3Fu%3Dd9ebf82b382c39aa65031df9ab58ae541db40081%26v%3D4&v=recruiter-stats-1&mode=dark" width="100%" alt="Saketh GitHub proof metrics" />
-</picture>
-</p>
-
-<h2>Selected work</h2>
-
-<table width="100%">
-<tr>
-<td width="58%" valign="top">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/projects?username=sakethkanchi&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F70198692%3Fu%3Dd9ebf82b382c39aa65031df9ab58ae541db40081%26v%3D4&repos=sakethkanchi%2Fparley%2Csakethkanchi%2FFinance_Tracking%2Csakethkanchi%2FFacial-Emotion-Recognition%2Csakethkanchi%2FMultiple_Disease_Prediction&v=recruiter-projects-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/projects?username=sakethkanchi&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F70198692%3Fu%3Dd9ebf82b382c39aa65031df9ab58ae541db40081%26v%3D4&repos=sakethkanchi%2Fparley%2Csakethkanchi%2FFinance_Tracking%2Csakethkanchi%2FFacial-Emotion-Recognition%2Csakethkanchi%2FMultiple_Disease_Prediction&v=recruiter-projects-1&mode=dark" width="100%" alt="Saketh selected projects" />
-</picture>
+<td width="50%" valign="top">
+<a href="https://marketplace.visualstudio.com/items?itemName=SakethKanchi.kitty-vscode-theme"><img src="assets/projects/small/kitty.webp" alt="Kitty theme in VS Code on a monitor" /></a>
+<h3><a href="https://marketplace.visualstudio.com/items?itemName=SakethKanchi.kitty-vscode-theme">Kitty for VS Code</a></h3>
+<p>Color theme with 15,000+ Marketplace installs, and color-blind fixes shipped from user feedback.</p>
 </td>
-<td width="42%" valign="top">
-<h3><a href="https://github.com/SakethKanchi/parley">parley</a></h3>
-<p>Parley — self-hosted Discord bot: records voice meetings, transcribes per-speaker locally, posts structured AI notes.</p>
-<p><sub>JavaScript · ⭐ 27 · 🍴 7</sub></p>
-<p><a href="https://github.com/SakethKanchi/parley">Read the repository →</a></p>
+<td width="50%" valign="top">
+<a href="https://github.com/SakethKanchi/drive-rag"><img src="assets/projects/small/drive-rag.webp" alt="Drive RAG architecture on a monitor" /></a>
+<h3><a href="https://github.com/SakethKanchi/drive-rag">Drive RAG</a></h3>
+<p>Answers questions over a Google Drive folder from the web, a terminal, or Discord. Runs on Cloudflare Workers and Vectorize.</p>
 </td>
 </tr>
 </table>
 
-<table width="100%">
+## Open source
+
+- [OpenMouse](https://github.com/OpenMouse-Project/mouse-protocol/pull/44): fixed DPI decoding and mouse detection in the TypeScript HID driver, with tests.
+- [Discord Quest Completer](https://github.com/nyxxbit/discord-quest-completer/pull/41): added a Python port of the relay for Linux and macOS.
+
+## Stack
+
+<p>
+<img src="public/logos/python.svg" height="32" alt="Python" title="Python" />&nbsp;&nbsp;
+<img src="public/logos/typescript.svg" height="32" alt="TypeScript" title="TypeScript" />&nbsp;&nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="public/logos/react-on-dark.svg" /><img src="public/logos/react-on-light.svg" height="32" alt="React" title="React" /></picture>&nbsp;&nbsp;
+<img src="public/logos/nextjs.svg" height="32" alt="Next.js" title="Next.js" />&nbsp;&nbsp;
+<img src="public/logos/nodejs.svg" height="32" alt="Node.js" title="Node.js" />&nbsp;&nbsp;
+<img src="public/logos/fastapi.svg" height="32" alt="FastAPI" title="FastAPI" />&nbsp;&nbsp;
+<img src="public/logos/postgresql.svg" height="32" alt="PostgreSQL" title="PostgreSQL" />&nbsp;&nbsp;
+<img src="public/logos/supabase.svg" height="32" alt="Supabase" title="Supabase" />&nbsp;&nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="public/logos/openai-on-dark.svg" /><img src="public/logos/openai-on-light.svg" height="32" alt="OpenAI" title="OpenAI" /></picture>&nbsp;&nbsp;
+<img src="public/logos/claude.svg" height="32" alt="Claude" title="Claude" />&nbsp;&nbsp;
+<img src="public/logos/gemini.svg" height="32" alt="Gemini" title="Gemini" />&nbsp;&nbsp;
+<picture><source media="(prefers-color-scheme: dark)" srcset="public/logos/aws-on-dark.svg" /><img src="public/logos/aws-on-light.svg" height="32" alt="AWS" title="AWS" /></picture>&nbsp;&nbsp;
+<img src="public/logos/workers.svg" height="32" alt="Cloudflare Workers" title="Cloudflare Workers" />&nbsp;&nbsp;
+<img src="public/logos/docker.svg" height="32" alt="Docker" title="Docker" />
+</p>
+
+## Certifications
+
+<table>
 <tr>
-<td width="33%" valign="top"><h3><a href="https://github.com/SakethKanchi/Finance_Tracking">Finance_Tracking</a></h3><p>A command-line application built with Python and Pandas for managing personal finances.</p><p><sub>Python · ⭐ 0</sub></p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/SakethKanchi/Facial-Emotion-Recognition">Facial-Emotion-Recognition</a></h3><p>Facial Recognition Web App</p><p><sub>TypeScript · ⭐ 0</sub></p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/SakethKanchi/Multiple_Disease_Prediction">Multiple_Disease_Prediction</a></h3><p>Multiple Disease Prediction using Machine Learning Models</p><p><sub>Jupyter Notebook · ⭐ 0</sub></p></td>
-</tr>
-</table>
-
-<h2>Technical toolkit</h2>
-
-**Languages & Frameworks**
-
-<p>
-  <img src="https://skillicons.dev/icons?i=python,ts,js,nodejs,react,nextjs,cpp,html,css,tailwind" alt="languages" />
-</p>
-
-**AI / Data · Databases**
-
-<p>
-  <img src="https://skillicons.dev/icons?i=sklearn,postgres,mongodb,sqlite" alt="ai-data" />
-</p>
-
-**Cloud & DevOps · Tools**
-
-<p>
-  <img src="https://skillicons.dev/icons?i=vercel,cloudflare,docker,linux,git,github,fastapi,postman" alt="cloud-tools" />
-</p>
-
-
-<h2>Consistency signal</h2>
-
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=sakethkanchi&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F70198692%3Fu%3Dd9ebf82b382c39aa65031df9ab58ae541db40081%26v%3D4&v=recruiter-heatmap-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/heatmap?username=sakethkanchi&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F70198692%3Fu%3Dd9ebf82b382c39aa65031df9ab58ae541db40081%26v%3D4&v=recruiter-heatmap-1&mode=dark" width="100%" alt="Saketh contribution activity" />
-</picture>
-</p>
-
-<hr />
-
-<table width="100%">
-<tr>
-<td width="62%" valign="middle"><h2>Let’s talk about the next build</h2><p>Open to thoughtful teams, ambitious products, and useful engineering work.</p></td>
-<td width="38%" valign="middle" align="right"><a href="https://github.com/sakethkanchi">GitHub</a><br /><a href="https://sakethkanchi.vercel.app/">Website</a></td>
+<td align="center" width="50%"><img src="assets/badges/aws.webp" width="96" alt="" /><br /><b>AWS Certified Machine Learning Engineer</b><br />Associate, Oct 2026</td>
+<td align="center" width="50%"><img src="assets/badges/microsoft.svg" width="96" alt="" /><br /><b>Azure AI Apps and Agents Developer</b><br />Associate, Sep 2026</td>
 </tr>
 </table>
