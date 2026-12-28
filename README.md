@@ -1,4 +1,4 @@
-<a href="https://saketh.is-a.dev/"><img src="assets/profile/desk-banner.webp" width="100%" alt="Saketh Kanchi, Full-Stack AI Engineer" /></a>
+<a href="https://saketh.is-a.dev/"><img src="assets/profile/role-banner.webp" width="100%" alt="Full-Stack AI Engineer" /></a>
 
 I build products from the database to the interface, with AI where it helps. At Fund Flow OS I work on voice AI, messaging, and payments. I have a master's in computer science from Stevens Institute of Technology.
 
